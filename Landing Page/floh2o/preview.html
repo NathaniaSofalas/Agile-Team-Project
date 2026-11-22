@@ -1,0 +1,22 @@
+<dialog id="app-preview" aria-labelledby="preview-title" aria-describedby="preview-description">
+  <button class="dialog-close" type="button" aria-label="Close app preview">×</button>
+  <h2 id="preview-title" class="preview-heading">Your water. Your language.</h2>
+  <p id="preview-description" class="preview-intro">Explore the FloH2O experience with an interactive sample. This frontend demonstration uses illustrative readings.</p>
+  <div class="preview-layout">
+    <div class="preview-controls">
+      <label for="preview-language">Advice language<select id="preview-language"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></label>
+      <label for="sample-source">Sample source<select id="sample-source"><option value="tap">Tap water</option><option value="well">Tube well</option><option value="ground">Groundwater</option></select></label>
+      <button class="primary" id="run-demo" type="button">Run sample demonstration</button>
+      <div class="progress" aria-hidden="true"><span id="demo-progress"></span></div>
+      <p class="preview-status" id="demo-status" role="status" aria-live="polite">Choose a source and start the demonstration.</p>
+      <p class="preview-note">Sample values demonstrate the interface. They do not represent a real water test or establish whether water is safe to drink.</p>
+    </div>
+    <div class="phone-preview">
+      <p class="phone-brand">FloH2O</p><p class="sample-badge">Interactive app preview</p>
+      <h3 id="result-heading">Sample readings</h3>
+      <div id="readings"></div>
+      <p id="preview-hint" class="preview-hint">Your sample readings will appear here.</p>
+      <button class="listen-button" id="listen" type="button" disabled>Listen to summary</button>
+    </div>
+  </div>
+</dialog>
