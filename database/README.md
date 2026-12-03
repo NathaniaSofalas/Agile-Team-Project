@@ -12,13 +12,13 @@ These scripts build the database the first time. Run them in SSMS with **Query >
 
 Then tell Alembic the database is at the starting point (once, in the `backend` folder):
 
-    alembic stamp 0004_baseline
+    python -m alembic stamp 0004_baseline
 
 ## After that: every change is an Alembic migration
 
 V001 to V004 are finished and never edited again. New changes (a new column, table, trigger or index) are made
 as Alembic migrations in `backend/alembic/versions/`, so every student's database gets them with
-`alembic upgrade head`. See `docs/Backend_Explained_for_Students.pdf`, section "Migrations in practice".
+`python -m alembic upgrade head`. See `docs/Backend_Explained_for_Students.pdf`, section "Migrations in practice".
 
 ## Notes
 

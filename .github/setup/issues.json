@@ -1,0 +1,336 @@
+{
+  "labels": [
+    {
+      "name": "backend",
+      "color": "1f6feb",
+      "description": "Backend group"
+    },
+    {
+      "name": "frontend",
+      "color": "a371f7",
+      "description": "Frontend group"
+    },
+    {
+      "name": "firmware",
+      "color": "d29922",
+      "description": "ESP32 firmware"
+    },
+    {
+      "name": "setup",
+      "color": "6e7781",
+      "description": "Set-up and team tasks"
+    },
+    {
+      "name": "security",
+      "color": "cf222e",
+      "description": "Passwords, keys, access"
+    },
+    {
+      "name": "content",
+      "color": "2da44e",
+      "description": "Text, translations, datasets"
+    },
+    {
+      "name": "bug",
+      "color": "d73a4a",
+      "description": "Something is broken"
+    },
+    {
+      "name": "sprint-2",
+      "color": "bfd4f2",
+      "description": "Sprint 2"
+    },
+    {
+      "name": "sprint-3",
+      "color": "bfd4f2",
+      "description": "Sprint 3"
+    },
+    {
+      "name": "sprint-4",
+      "color": "bfd4f2",
+      "description": "Sprint 4"
+    },
+    {
+      "name": "sprint-5",
+      "color": "bfd4f2",
+      "description": "Sprint 5"
+    },
+    {
+      "name": "sprint-6",
+      "color": "bfd4f2",
+      "description": "Sprint 6"
+    },
+    {
+      "name": "sprint-later",
+      "color": "bfd4f2",
+      "description": "Sprint later"
+    }
+  ],
+  "issues": [
+    {
+      "title": "[S1] Commit the files changed after the first push",
+      "labels": [
+        "setup"
+      ],
+      "body": "Add `PROJECT_STATUS.md`, the updated READMEs, `setup_dev.ps1`, the Alembic template and baseline docstring, the updated student guide PDF, and the `.github` issue set-up.\n\n**Done when:** `git status` is clean and the files are on GitHub."
+    },
+    {
+      "title": "[S2] Change the swi_app and swi_migrate passwords",
+      "labels": [
+        "setup",
+        "security"
+      ],
+      "body": "The old password was visible in a screenshot. Give each login its own new strong password (12+ characters) with `ALTER LOGIN ... WITH PASSWORD = ...` in SSMS, then update `.env` (`DB_PASSWORD`, `MIGRATE_DB_PASSWORD`).\n\n**Never write the passwords in this issue.**\n\n**Done when:** `/api/v1/health/db` and `python -m alembic current` still work with the new passwords."
+    },
+    {
+      "title": "[S3] Invite the students as collaborators",
+      "labels": [
+        "setup"
+      ],
+      "body": "Settings → Collaborators → Add people, one GitHub username per student. Each student must accept the email invitation.\n\n**Done when:** every student appears as a collaborator."
+    },
+    {
+      "title": "[S4] Put real GitHub usernames in CODEOWNERS",
+      "labels": [
+        "setup"
+      ],
+      "body": "Edit `.github/CODEOWNERS`: replace the placeholder team names with the students' usernames (backend, frontend, firmware) and the leader for `/database/`, `/.github/` and `PROJECT_STATUS.md`.\n\n**Done when:** a test pull request asks the right people for review."
+    },
+    {
+      "title": "[S5] Protect the main branch",
+      "labels": [
+        "setup"
+      ],
+      "body": "Settings → Branches (or Rules) → rule for `main`: require a pull request, 1 approval, review from Code Owners, status check `backend-ci`, block force pushes.\n\nOn a free personal account the rule is only enforced on a public repository. Otherwise create a free organization and transfer the repository to it.\n\n**Done when:** a direct `git push` to `main` is refused."
+    },
+    {
+      "title": "[S6] Each backend student sets up their laptop",
+      "labels": [
+        "setup",
+        "backend"
+      ],
+      "body": "Clone to `D:\\smart-water`, then follow `backend/README.md` (database scripts, logins with your own passwords, `setup_dev.ps1`, `python -m alembic stamp 0004_baseline`).\n\n**Done when (per student, tick in a comment):** `/api/v1/health/db` says ok, login works on `/docs`, and `python scripts/fake_robot.py --tds-high` returns 201."
+    },
+    {
+      "title": "[S7] Agree API contract v1 with the frontend group",
+      "labels": [
+        "setup",
+        "backend",
+        "frontend"
+      ],
+      "body": "Walk through `docs/Smart_Water_API_Contract_v1_draft.pdf` together. Note every change both groups agree on. The frontend group gives its development address (e.g. http://localhost:5173) for `CORS_ORIGINS`.\n\n**Done when:** both groups approve the contract pull request."
+    },
+    {
+      "title": "[S8] Write and approve the Tamil and Sinhala message text",
+      "labels": [
+        "content"
+      ],
+      "body": "Every message key (results, findings, limitation sentence) needs real Tamil and Sinhala text. Today the sample data shows `[TA] approved Tamil text pending ...` placeholders.\n\nWrite each text in plain words, have a fluent speaker who understands the health meaning check it, then load it as a new `message_set` version (draft → published) through a migration or the admin endpoint.\n\n**Done when:** `GET /me/tests/{id}?lang=ta` and `lang=si` show real text."
+    },
+    {
+      "title": "[S9] Give the firmware team a test device key and the signing reference",
+      "labels": [
+        "setup",
+        "firmware"
+      ],
+      "body": "Make a test key with `python scripts/make_dev_keys.py` and share it privately (never in Git or in an issue). Point the team at `backend/scripts/fake_robot.py` and `firmware/README.md` for the signing format.\n\n**Done when:** the ESP32 gets 201 from `POST /device/tests`."
+    },
+    {
+      "title": "[B1] Save the robot's own judgement as a DEVICE assessment",
+      "labels": [
+        "backend",
+        "sprint-2"
+      ],
+      "body": "The robot judges the test itself (`device_assessment` in the upload). Save it as an assessment with kind DEVICE, next to the SERVER one.\n\n**Where:** `backend/app/services/device_service.py` (TODO in `upload_test`), `backend/app/repositories/assessment_repo.py`\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B2] GET /tech/sites/{site_id}/tests",
+      "labels": [
+        "backend",
+        "sprint-2"
+      ],
+      "body": "A technician lists the tests at one of their sites, newest first, with paging.\n\n**Where:** `backend/app/api/v1/routers/tech.py` (stub), a new service method in `tech_service.py`\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\nA technician may only see their own sites (`technician_site`); other sites answer 404.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B3] GET /tech/tests/{test_id}",
+      "labels": [
+        "backend",
+        "sprint-2"
+      ],
+      "body": "A technician sees one test in full: readings, all assessments, findings, links to families.\n\n**Where:** `backend/app/api/v1/routers/tech.py` (stub)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B4] GET /tech/devices",
+      "labels": [
+        "backend",
+        "sprint-2"
+      ],
+      "body": "A technician lists the devices at their sites with type, status and last upload.\n\n**Where:** `backend/app/api/v1/routers/tech.py` (stub)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B5] GET /tech/calibrations/due",
+      "labels": [
+        "backend",
+        "sprint-2"
+      ],
+      "body": "Probes whose calibration is due within `days` (default 7) or overdue, at the technician's sites.\n\n**Where:** `backend/app/api/v1/routers/tech.py` (stub)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B6] POST /tech/tests/{test_id}/link",
+      "labels": [
+        "backend",
+        "sprint-3"
+      ],
+      "body": "A technician links a test to a family in person (method IN_PERSON).\n\n**Where:** `backend/app/api/v1/routers/tech.py` (stub), `household_repo.link`\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\nThe database allows only one active link per test and family; a duplicate answers 409.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B7] POST /tech/links/{household_test_id}/unlink",
+      "labels": [
+        "backend",
+        "sprint-3"
+      ],
+      "body": "A technician removes a wrong link. The row is kept with `unlinked_at` set (history is never deleted).\n\n**Where:** `backend/app/api/v1/routers/tech.py` (stub)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B8] PUT /tech/tests/{test_id}/water-source",
+      "labels": [
+        "backend",
+        "sprint-3"
+      ],
+      "body": "Set which well or tap a test was taken from. The database allows this once only.\n\n**Where:** `backend/app/api/v1/routers/tech.py` (stub)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B9] GET /me/tests/{test_id}/history",
+      "labels": [
+        "backend",
+        "sprint-3"
+      ],
+      "body": "A family sees every judgement of their test in order (SERVER, then any REASSESSMENT after lab results).\n\n**Where:** `backend/app/api/v1/routers/me.py` (stub)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B10] POST /tech/lab-samples",
+      "labels": [
+        "backend",
+        "sprint-4"
+      ],
+      "body": "A technician records a water sample sent to the lab for a test.\n\n**Where:** `backend/app/api/v1/routers/tech.py` (stub), `lab_repo.py`\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B11] GET /lab/review-queue",
+      "labels": [
+        "backend",
+        "sprint-4"
+      ],
+      "body": "A lab reviewer sees results waiting for review (PENDING_REVIEW), oldest first, excluding their own.\n\n**Where:** `backend/app/api/v1/routers/lab.py` (stub)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B12] GET /lab/samples",
+      "labels": [
+        "backend",
+        "sprint-4"
+      ],
+      "body": "Samples waiting for results (`awaiting=true`) or all samples.\n\n**Where:** `backend/app/api/v1/routers/lab.py` (stub)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B13] POST /lab/results/{id}/correct",
+      "labels": [
+        "backend",
+        "sprint-4"
+      ],
+      "body": "Correct a verified result by adding a new result that replaces it (`is_current`), never by editing the old one.\n\n**Where:** `backend/app/api/v1/routers/lab.py` (stub), `lab_service.py`\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B14] Lab plausibility checks before review",
+      "labels": [
+        "backend",
+        "sprint-4"
+      ],
+      "body": "Before a result reaches PENDING_REVIEW, check its value is in a believable range and in the parameter's canonical unit. If not, move it to RETURNED with a note.\n\n**Where:** `backend/app/services/lab_service.py` (TODO in `submit`)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B15] TreatmentService.recommend",
+      "labels": [
+        "backend",
+        "sprint-5"
+      ],
+      "body": "Build up to 3 treatment recommendations for an assessment. The steps are written at the top of the file.\n\n**Where:** `backend/app/services/treatment_service.py`, `treatment_repo.py`\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B16] Family treatment endpoints: treatment, questions, answers",
+      "labels": [
+        "backend",
+        "sprint-5"
+      ],
+      "body": "`GET /me/tests/{id}/treatment`, `GET /me/tests/{id}/questions`, `PUT /me/tests/{id}/answers`.\n\n**Where:** `backend/app/api/v1/routers/me.py` (stubs)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\nDepends on B15.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B17] Purifier alerts and GET /tech/purifier-alerts",
+      "labels": [
+        "backend",
+        "sprint-5"
+      ],
+      "body": "Check new purifier readings (UV off, filter hours, invalid value) and raise alerts; technicians list open alerts.\n\n**Where:** `backend/app/services/device_service.py` (TODO in `purifier_event`), `backend/app/api/v1/routers/tech.py` (stub)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B18] Send notices (push or SMS) from the outbox",
+      "labels": [
+        "backend",
+        "sprint-5"
+      ],
+      "body": "The worker handles NOTICE jobs: send the message and record each attempt in `delivery`.\n\n**Where:** `backend/app/workers/outbox_worker.py` (TODO in `handle`)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B19] Admin endpoints",
+      "labels": [
+        "backend",
+        "sprint-6"
+      ],
+      "body": "`GET/POST /admin/users`, `GET /admin/rule-sets`, `POST /admin/rule-sets/{v}/publish`, `POST /admin/packages`, `GET /admin/audit`, `GET /admin/dashboard`. Split into one pull request per endpoint.\n\n**Where:** `backend/app/api/v1/routers/admin.py` (stubs)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B20] Rule package content for the robot",
+      "labels": [
+        "backend",
+        "sprint-6"
+      ],
+      "body": "`GET /device/package` returns the limits, messages and treatment content the robot needs to judge tests offline.\n\n**Where:** `backend/app/services/device_service.py` (TODO in `newest_package`)\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B21] Server-side logout",
+      "labels": [
+        "backend",
+        "sprint-later"
+      ],
+      "body": "Store refresh tokens so logout can cancel them. Needs a new table `refresh_token`: model + Alembic migration.\n\n**Where:** `backend/app/api/v1/routers/auth.py`, new model and migration\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[B22] Clean up old device nonces",
+      "labels": [
+        "backend",
+        "sprint-later"
+      ],
+      "body": "Delete `device_nonce` rows older than a day (they only stop replays within 5 minutes). A small job in the worker.\n\n**Where:** `backend/app/workers/outbox_worker.py`, `device_repo.py`\n\n**Contract:** see `docs/Smart_Water_API_Contract_v1_draft.pdf` for the request and reply.\n\n**Done when**\n- [ ] Schema, repository method, service method and router follow the recipe in `docs/Backend_Explained_for_Students.pdf` (section \"Recipe: adding a new feature\")\n- [ ] One test for success and one for refusal (wrong role or not found) in `backend/tests/`\n- [ ] `python -m pytest` and `python -m ruff check .` pass\n- [ ] Tried on the Swagger page against your own database\n- [ ] The stub's `not_built(...)` line is gone\n"
+    },
+    {
+      "title": "[F1] Frontend: first screens",
+      "labels": [
+        "frontend"
+      ],
+      "body": "Login, my tests, test detail (with language choice), claim a test, notices, and the technician screens. The frontend group splits this into its own issues.\n\n**Uses:** the API contract and http://localhost:8000/docs. Errors always look like `{\"error\": {\"code\", \"message\", \"field\"}}`."
+    },
+    {
+      "title": "[W1] ESP32 firmware: readings, signing, upload, offline queue",
+      "labels": [
+        "firmware"
+      ],
+      "body": "Take readings, sign each request (see `firmware/README.md`), upload with `POST /device/tests`, keep tests in a queue when offline and send them later (the server accepts the same test twice without saving it twice).\n\n**Reference:** `backend/scripts/fake_robot.py`."
+    },
+    {
+      "title": "[R1] Real water-quality dataset from the Water Board",
+      "labels": [
+        "content"
+      ],
+      "body": "Collect real results by district (values differ by area) for testing and for the report. Record the source of every dataset.\n\n**Done when:** the data and its source are in the shared drive and listed in `PROJECT_STATUS.md`."
+    }
+  ]
+}

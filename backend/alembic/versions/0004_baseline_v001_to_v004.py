@@ -12,8 +12,8 @@ V001 to V004 are already in the database. Every change after this is a new Alemb
 
 How to use it (once per database):
   1. Run V001, V002, V003 and V004 in SSMS, in that order.
-  2. In the backend folder:  alembic stamp 0004_baseline
-  3. Check:                  alembic current      ->  0004_baseline (head)
+  2. In the backend folder:  python -m alembic stamp 0004_baseline
+  3. Check:                  python -m alembic current      ->  0004_baseline (head)
 """
 import sqlalchemy as sa
 from alembic import context, op
@@ -26,13 +26,13 @@ depends_on = None
 
 def upgrade():
     if context.is_offline_mode():
-        return    # "alembic upgrade head --sql" only prints SQL; there is nothing to check
+        return    # "python -m alembic upgrade head --sql" only prints SQL; there is nothing to check
     # Stop with a clear message if the tables are not there yet.
     inspector = sa.inspect(op.get_bind())
     if not inspector.has_table("test", schema="dbo"):
         raise RuntimeError(
             "The tables are missing. Run database/migrations/SQLServer_V001.sql to V004.sql in SSMS first, "
-            "then run:  alembic stamp 0004_baseline"
+            "then run:  python -m alembic stamp 0004_baseline"
         )
 
 

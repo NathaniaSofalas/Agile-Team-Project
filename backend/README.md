@@ -22,7 +22,8 @@ backend/
 │   │   └── clock.py            # utc_now(), to_utc()
 │   ├── db/
 │   │   ├── base.py             # the Base class every model uses
-│   │   └── session.py          # the connection to SQL Server, and get_session()
+│   │   ├── session.py          # the connection to SQL Server, and get_session()
+│   │   └── migration_rules.py  # what Alembic may compare (never drops, skips sysdiagrams)
 │   ├── models/                 # ENTITY MODELS: one file = one table (46 files, e.g. household.py, measurement.py)
 │   ├── schemas/                # PYDANTIC: data in and out of the API (auth, device, family, household, lab, common)
 │   ├── repositories/           # queries, using the models (one file per area)
@@ -75,6 +76,14 @@ does not allow `OUTPUT INSERTED` on them. Copy that line when you add a model fo
 
 ## First-time setup (Windows, VS Code)
 
+> **If Windows says "An Application Control policy has blocked this file"** for `alembic`, `uvicorn` or `pytest`:
+> start them through Python instead, e.g. `python -m alembic ...`. This README already does that everywhere.
+> If it then blocks a file inside a package (e.g. *"DLL load failed while importing _row_cy"* from SQLAlchemy),
+> reinstall that package without its optional compiled parts:
+> `$env:DISABLE_SQLALCHEMY_CEXT = "1"` then
+> `python -m pip install --force-reinstall --no-deps --no-binary sqlalchemy sqlalchemy`.
+> This is Windows 11 Smart App Control (Windows Security > App & browser control).
+
 1. Install Python 3.12+, Git, **ODBC Driver 18 for SQL Server**, SQL Server Developer + SSMS, and VS Code.
 2. Build the database: follow `database/README.md` (V001 to V004, sample data, proof queries).
 3. Create the logins: open `scripts/create_logins.sql` in SSMS, put in **your own** two passwords, run it.
@@ -82,13 +91,17 @@ does not allow `OUTPUT INSERTED` on them. Copy that line when you add a model fo
    ```powershell
    .\scripts\setup_dev.ps1        # makes .venv, installs packages, creates .env from .env.example
    ```
+   If Windows refuses to run the script ("not digitally signed"), run this once and try again:
+   `Get-ChildItem -Path .. -Recurse | Unblock-File` and `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+   In every new terminal, switch the environment on first: `.\.venv\Scripts\Activate.ps1`
    Edit `.env`: the two passwords, and a long random `JWT_SECRET`
    (`python -c "import secrets; print(secrets.token_urlsafe(48))"`).
 5. Tell Alembic where the database starts (once):
    ```powershell
-   alembic stamp 0004_baseline
-   alembic current                # should say: 0004_baseline (head)
-   alembic check                  # should say: No new upgrade operations detected.
+   python -m alembic stamp 0004_baseline
+   python -m alembic current                # should say: 0004_baseline (head)
+   python -m alembic check                  # should say: No new upgrade operations detected.
+   python -m scripts.compare_models        # if it does not: lists each difference, one per line
    ```
 6. Dev keys, and PINs you know (the sample data has made-up PIN hashes):
    ```powershell
@@ -97,12 +110,12 @@ does not allow `OUTPUT INSERTED` on them. Copy that line when you add a model fo
    python -m scripts.set_dev_pin tech.kumar 135790
    python -m scripts.set_dev_pin rev.nila 975310
    ```
-7. Run it: `uvicorn app.main:app --reload` (or F5 in VS Code, "API (uvicorn, reload)").
+7. Run it: `python -m uvicorn app.main:app --reload` (or F5 in VS Code, "API (uvicorn, reload)").
    - http://localhost:8000/api/v1/health/db should say "ok" and show published rule set 3.
    - http://localhost:8000/docs : click **Authorize**, log in through `/auth/login`, try `/me/tests`.
 8. Play the robot: `python scripts/fake_robot.py --tds-high`. It prints the server's judgement and a claim code;
    log in as a family and claim the test with `POST /me/tests/claim`.
-9. Before every push: `pytest` and `ruff check .`
+9. Before every push: `python -m pytest` and `python -m ruff check .`
 
 ## Changing the database
 
@@ -110,13 +123,13 @@ Never change a table by hand in SSMS. Change the entity model, then:
 
 ```powershell
 git checkout main; git pull
-alembic heads                                   # must show exactly one head
-alembic revision --autogenerate -m "add preferred language to user_account"
+python -m alembic heads                                   # must show exactly one head
+python -m alembic revision --autogenerate -m "add preferred language to user_account"
 # READ the new file in alembic/versions/. Add by hand what autogenerate cannot see
 # (CHECK constraints, triggers, filtered indexes). Make sure downgrade() undoes upgrade().
-alembic upgrade head
-alembic downgrade -1                            # test the undo ...
-alembic upgrade head                            # ... and apply it again
+python -m alembic upgrade head
+python -m alembic downgrade -1                            # test the undo ...
+python -m alembic upgrade head                            # ... and apply it again
 ```
 
 Commit the model change and the migration file together, in one pull request.

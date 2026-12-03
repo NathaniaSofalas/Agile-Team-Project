@@ -9,6 +9,11 @@ Rural water testing (ESP32 robot) and household purifier monitoring, with result
 | `database/` | DBA | SQL Server scripts that build the database the first time, sample data, proof queries |
 | `docs/` | both groups | API contract, data dictionary, ER diagram, backend guide |
 | `firmware/` | firmware team | ESP32 code (optional) |
+| `PROJECT_STATUS.md` | group leader | the project's memory: done, pending, folders, decisions, fixes |
+
+**Start with `PROJECT_STATUS.md`:** what is done, what is left, which folders matter, and how every problem
+so far was fixed. Tasks live as GitHub Issues on the "FLOH2O board"; pick one, and say `Closes #<number>` in
+your pull request. Only the group leader edits `PROJECT_STATUS.md` (weekly), so it never causes conflicts.
 
 Each group works only in its own folder, so the two groups never change the same file. That is what keeps
 Git conflicts away. The only thing the groups share is the API contract in `docs/`.
@@ -61,12 +66,12 @@ git checkout main
 git pull
 git checkout -b be/tech-link-in-person
 # ... write the code and a test ...
-pytest && ruff check .                         # inside backend/
+python -m pytest; python -m ruff check .       # inside backend/
 git add -A
 git status                                     # check what you are about to commit
 git commit -m "feat(tech): link a test to a household in person"
 git push -u origin be/tech-link-in-person
-# open a pull request into main, fill in the template, ask one teammate to review
+# open a pull request into main, write "Closes #<issue number>", fill in the template, ask one teammate to review
 ```
 
 On a branch that lives more than a day, bring in your teammates' work every morning:
@@ -81,7 +86,7 @@ On a branch that lives more than a day, bring in your teammates' work every morn
 - Keep branches small: one feature, merged within a day or two.
 - Don't reformat or rename whole files without telling your group.
 - Only the frontend group changes `package-lock.json`; only the backend group changes `requirements.txt`.
-- Before making an Alembic migration, pull `main` and run `alembic heads`. There must be exactly one head.
+- Before making an Alembic migration, pull `main` and run `python -m alembic heads`. There must be exactly one head.
 - An API change starts as a pull request on the API contract that both groups approve.
 
 **Never commit:** `.env`, passwords, `backend/keys/`, `.venv/`, `node_modules/`, database backups. `.gitignore`
