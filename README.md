@@ -6,7 +6,8 @@ Rural water testing (ESP32 robot) and household purifier monitoring, with result
 | --- | --- | --- |
 | `backend/` | backend group | Python FastAPI API. Start with `backend/README.md` |
 | `frontend/` | frontend group | The web app. It talks to the backend only through the API |
-| `database/` | DBA | SQL Server scripts that build the database the first time, sample data, proof queries |
+| `sqlserver/` | DBA | SQL Server scripts that build the database the first time, sample data, proof queries |
+| everything else at the top level | the whole team | the team's earlier documents: diagrams, Figma wireframes, project scope, the landing page, the old MySQL notes. Kept exactly as they were |
 | `docs/` | both groups | API contract, data dictionary, ER diagram, backend guide |
 | `firmware/` | firmware team | ESP32 code (optional) |
 | `PROJECT_STATUS.md` | group leader | the project's memory: done, pending, folders, decisions, fixes |
@@ -27,7 +28,7 @@ For example `D:\smart-water` or `C:\Projects\smart-water`.
 git config --global user.name  "Your Name"
 git config --global user.email "you@example.com"
 git config --global core.autocrlf true        # Windows: keep line endings sane
-git clone https://github.com/<your-org>/smart-water.git
+git clone https://github.com/NathaniaSofalas/Agile-Team-Project.git D:\smart-water
 ```
 
 ## Starting the repository (group leader, once)

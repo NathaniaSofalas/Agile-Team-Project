@@ -4,7 +4,7 @@
 
 Before the first run (once per laptop):
     winget install --id GitHub.cli        (then close and reopen the terminal)
-    gh auth login                         (GitHub.com, HTTPS, sign in as darani06 in the browser)
+    gh auth login                         (GitHub.com, HTTPS, sign in with an account that has write access)
     gh auth refresh -s project            (lets gh create the project board)
 
 Running it twice is safe: labels are updated, and an issue whose title already exists is skipped.
@@ -14,8 +14,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-OWNER = "darani06"
-REPO = "darani06/FLOH2O-smart-water"
+# The repository the issues go into
+REPO = "NathaniaSofalas/Agile-Team-Project"
+# The account that owns the board: the account you are signed in with in gh (see "gh auth status")
+OWNER = "NathaniaSofalas"
 BOARD_TITLE = "FLOH2O board"
 DATA_FILE = Path(__file__).parent / "issues.json"
 
@@ -50,8 +52,14 @@ def find_or_create_board() -> str:
         return output.splitlines()[0]
     number = gh("project", "create", "--owner", OWNER, "--title", BOARD_TITLE,
                 "--format", "json", "--jq", ".number")
-    gh("project", "link", number, "--owner", OWNER, "--repo", REPO)
     print("created project board", number)
+
+    # Linking shows the board in the repository's Projects tab. GitHub only allows it when the board
+    # and the repository have the same owner, so a failure here is not a problem: the board still works.
+    result = subprocess.run(["gh", "project", "link", number, "--owner", OWNER, "--repo", REPO],
+                            capture_output=True, text=True, encoding="utf-8")
+    if result.returncode != 0:
+        print("note: board not linked to the repository (different owners). Share the board link with the team.")
     return number
 
 

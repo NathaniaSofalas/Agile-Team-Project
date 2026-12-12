@@ -94,7 +94,7 @@
       "labels": [
         "setup"
       ],
-      "body": "Edit `.github/CODEOWNERS`: replace the placeholder team names with the students' usernames (backend, frontend, firmware) and the leader for `/database/`, `/.github/` and `PROJECT_STATUS.md`.\n\n**Done when:** a test pull request asks the right people for review."
+      "body": "Edit `.github/CODEOWNERS`: replace the placeholder team names with the students' usernames (backend, frontend, firmware) and the leader for `/sqlserver/`, `/.github/` and `PROJECT_STATUS.md`.\n\n**Done when:** a test pull request asks the right people for review."
     },
     {
       "title": "[S5] Protect the main branch",

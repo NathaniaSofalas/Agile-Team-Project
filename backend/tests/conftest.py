@@ -3,7 +3,7 @@
 These tests need NO database. get_session is replaced by a fake session, and each test replaces
 the repository methods it needs with small fake functions (see tests/fakes.py).
 What the database itself does (triggers, constraints) is proven by
-database/queries/SQLServer_Proof_Queries.sql.
+sqlserver/queries/SQLServer_Proof_Queries.sql.
 """
 import pytest
 from fastapi.testclient import TestClient

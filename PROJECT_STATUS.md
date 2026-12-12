@@ -6,7 +6,7 @@ decisions are final, and how every problem we met so far was fixed.
 **Who reads it:** the group leader, the backend and frontend students, and any AI assistant
 (Claude, ChatGPT, Copilot ...) that is asked to help. If you use an AI assistant, give it this file first.
 
-**Last updated:** 2026-12-03 · **Repository:** https://github.com/darani06/FLOH2O-smart-water (private)
+**Last updated:** 2026-12-08 · **Repository:** https://github.com/NathaniaSofalas/Agile-Team-Project (private, the team repository)
 
 ---
 
@@ -45,7 +45,7 @@ all the tasks in section 6 as issues, and the board.
 | Backend | Python 3.12+ (3.14 tested), FastAPI, Pydantic, SQLAlchemy 2 (ORM), Alembic (migrations), pytest, ruff |
 | Frontend | HTML, CSS, TypeScript, JavaScript, built by a separate student group. Talks to the backend only through the API |
 | Groups | Backend group, frontend group, firmware (ESP32), DBA / group leader (Maremutt) |
-| GitHub | `darani06/FLOH2O-smart-water`, one branch `main`, private |
+| GitHub | `NathaniaSofalas/Agile-Team-Project` (the team repository, 5 members), one branch `main`, private. Moved here from `darani06/FLOH2O-smart-water` on 2026-12-08 |
 | On a laptop | `D:\smart-water` (keep it outside OneDrive, Desktop and Documents) |
 | Main documents (in `docs/`) | API contract v1 draft, data dictionary v2.2, ER diagram v2.2, Backend Explained for Students |
 
@@ -54,7 +54,7 @@ all the tasks in section 6 as issues, and the board.
 ## 3. Folder structure: what each folder is, and who touches it
 
 Legend: **WORK** = students write code here · **READ** = read it, change only with the group's agreement ·
-**FROZEN** = never edit · **SYSTEM** = made by tools, never edit, never commit · **SECRET** = never commit
+**FROZEN** = never edit · **SYSTEM** = made by tools, never edit, never commit · **SECRET** = never commit · **TEAM** = the team's earlier files, never move or change
 
 ```
 D:\smart-water\                          the Git repository (one repo, both groups)
@@ -95,13 +95,16 @@ D:\smart-water\                          the Git repository (one repo, both grou
 ├── frontend\                            frontend group decides what goes inside
 │   ├── .env.example                             API_URL=http://localhost:8000/api/v1
 │   └── node_modules\                    SYSTEM  (when they add it) never commit
-├── database\                            DBA
+├── sqlserver\                           DBA (named sqlserver because the team's top level already has a file called "Database")
 │   ├── migrations\SQLServer_V001-V004.sql FROZEN the original design, already run everywhere
 │   ├── seed\                            READ    sample data for development
 │   └── queries\                         READ    proof queries that show the project goals are met
-├── docs\                                READ    contract, dictionary, ER diagram, student guide (PDF)
+├── docs\                                READ    contract, dictionary, ER diagram, student guide, Git and board guide (PDF)
 ├── firmware\                            firmware team (ESP32)
 ├── README.md                            READ    how to start, Git rules
+├── .gitattributes                       TEAM    the team's original file; leave it as it is
+├── Backened doc\, Landing Page\,         TEAM    the team's earlier documents at the top level (diagrams, Figma
+│   Database, *.png, *.fig, *.pdf ...            wireframes, project scope, old MySQL notes). Kept exactly as they were
 └── PROJECT_STATUS.md                    READ    this file. Only the leader edits it, weekly
 ```
 
@@ -136,6 +139,7 @@ D:\smart-water\                          the Git repository (one repo, both grou
 | D15 | Security: PINs hashed with Argon2id; JWT access 15 min, refresh 7 days; invitation and claim codes stored as SHA-256; devices sign every request with HMAC-SHA256 (±300 s, nonce stored) | Standard, explainable security |
 | D16 | Students write the marked work themselves and declare AI help as the university's policy asks | Academic integrity |
 | D17 | Tasks are tracked as GitHub Issues on one board; `PROJECT_STATUS.md` is edited only by the leader, weekly | One owner per file avoids merge conflicts; issues update themselves from pull requests |
+| D18 | The team repository `NathaniaSofalas/Agile-Team-Project` is the only one used. The team's earlier files stay exactly where they are (nothing removed or changed); our project is added beside them, with our SQL folder named `sqlserver/`. The old MySQL notes are history only | One place for all 5 members; the team's work is never touched; SQL Server is the database (D1) |
 
 ---
 
@@ -143,8 +147,8 @@ D:\smart-water\                          the Git repository (one repo, both grou
 
 | Date | What | Where |
 | --- | --- | --- |
-| Nov 2026 | Database designed and built: 46 tables, CHECK constraints, filtered unique indexes, 80 triggers (V001-V003 by the DBA, V004 provenance fixes) | `database/migrations/` |
-| Nov 2026 | Sample data and proof queries (robot output, results, lab, recommendations, family view, purifier, traceability, 21 refusal checks) | `database/seed/`, `database/queries/` |
+| Nov 2026 | Database designed and built: 46 tables, CHECK constraints, filtered unique indexes, 80 triggers (V001-V003 by the DBA, V004 provenance fixes) | `sqlserver/migrations/` |
+| Nov 2026 | Sample data and proof queries (robot output, results, lab, recommendations, family view, purifier, traceability, 21 refusal checks) | `sqlserver/seed/`, `sqlserver/queries/` |
 | Nov 2026 | Data dictionary v2.2 with table descriptions, ER diagram v2.2 (student edition) | `docs/` |
 | Nov 2026 | API contract v1 draft | `docs/Smart_Water_API_Contract_v1_draft.pdf` |
 | 2026-12-02 | Database run and checked on SQL Server by the DBA: all proof queries meet the project goals | leader's laptop |
@@ -154,6 +158,9 @@ D:\smart-water\                          the Git repository (one repo, both grou
 | 2026-12-02 | Alembic stamped at `0004_baseline`; `alembic check` clean (models match the database) | |
 | 2026-12-02 | Tested live against SQL Server: `/health/db` (48 tables, rule set 3), login, `/me/tests`, test detail, robot upload with `fake_robot.py` (signature, readings, server assessment), claim by code | |
 | 2026-12-02 | Repository created and first commit pushed (`377c2a4`), backend-ci green | GitHub |
+| 2026-12-03 | S1: project memory (`PROJECT_STATUS.md`), issue and pull request templates, issue set-up script, README and guide updates (`6043261`) | GitHub |
+| 2026-12-03 | S2: new, different passwords for `swi_app` and `swi_migrate`; `.env` updated; checked with `alembic current` and `/health/db` | leader's laptop |
+| 2026-12-03 | Git and Board Guide for team members (14 pages) | `docs/FLOH2O_Git_and_Board_Guide.pdf` |
 
 **Endpoints built and working (25):**
 
@@ -179,9 +186,7 @@ the leader moves the row to section 5.
 
 | ID | Task | Owner | Status |
 | --- | --- | --- | --- |
-| S0 | Install the GitHub CLI and run `.github/setup/create_issues.py` once (labels, 34 issues, board) | leader | ⬜ |
-| S1 | Commit the files changed after the first push: `PROJECT_STATUS.md`, the three READMEs, `setup_dev.ps1`, `alembic/script.py.mako`, the baseline docstring, the updated student guide PDF, the `.github` issue and pull request templates, `.github/setup/` | leader | ⬜ |
-| S2 | Change the `swi_app` and `swi_migrate` passwords on the leader's laptop to two different strong ones (the old one was shown in a screenshot) and update `.env` | leader | ⬜ |
+| S0 | Run `.github/setup/create_issues.py` for the team repository (labels, issues, board). Then close S1 and S2 there, which are already done | leader | ⬜ |
 | S3 | Invite students as collaborators (Settings → Collaborators) | leader | ⬜ |
 | S4 | Put real GitHub usernames in `.github/CODEOWNERS` | leader | ⬜ |
 | S5 | Protect `main` (pull request, 1 approval, code owners, backend-ci). On a free personal account this is enforced only if the repo is public or moved to a free organization | leader | ⬜ |
@@ -189,6 +194,7 @@ the leader moves the row to section 5.
 | S7 | Agree API contract v1 with the frontend group; frontend tells the backend its dev address for `CORS_ORIGINS` | both groups | ⬜ |
 | S8 | Write and approve the real Tamil and Sinhala text for every message key (today they are `[TA] approved Tamil text pending ...` placeholders); load as a new message set | content owner + fluent reviewer | ⬜ |
 | S9 | Give the firmware team a test device key and `scripts/fake_robot.py` as the signing reference | backend | ⬜ |
+| S10 | Archive the old repository `darani06/FLOH2O-smart-water` (Settings → Archive) and its board, once the team repository has everything | leader | ⬜ |
 
 ### 6b. Backend features (stubs answer `501 NOT_IMPLEMENTED`; follow the recipe in the student guide)
 
@@ -280,7 +286,7 @@ Sample users for development (PINs are set on each laptop with `python -m script
 | `/me/...` gives `401 UNAUTHENTICATED "Not logged in."` | Token pasted with a quote mark, or missing | Authorize → Logout, paste the token without quotes |
 | `401 "Login has expired"` | Access tokens last 15 minutes | Log in again, or use `/auth/refresh` |
 | `LOGIN_FAILED` for a sample user | Sample data has made-up PIN hashes | `python -m scripts.set_dev_pin <user> <pin>` |
-| `git push`: `Repository not found` (repo exists) | Git signed in with a different GitHub account | `git remote set-url origin https://darani06@github.com/darani06/FLOH2O-smart-water.git`, push again, sign in as darani06 |
+| `git push`: `Repository not found` (repo exists) | Git signed in with a different GitHub account | `git remote set-url origin https://YOUR-USERNAME@github.com/NathaniaSofalas/Agile-Team-Project.git`, push again, sign in as yourself |
 | SSMS diagram: error 15404 "Could not obtain information about Windows NT group/user" | Database owner is a domain account SQL Server cannot look up | `ALTER AUTHORIZATION ON DATABASE::smart_water TO sa;` |
 | Insert fails with an error about `OUTPUT` clause and triggers | Model of a table with triggers is missing `"implicit_returning": False` | Add it to that model's `__table_args__` |
 | `alembic upgrade` says there are multiple heads | Two students made migrations from the same parent | The later one sets `down_revision` to the other's revision id before merging |
@@ -296,7 +302,7 @@ Give the assistant this file and say: *"Follow PROJECT_STATUS.md."* The assistan
 1. Use **SQL Server (T-SQL) only**. Never MySQL syntax.
 2. Keep the layers (router → service → repository) and put files in the folders in section 3.
 3. Write **student-level code**: simple logic, one idea per line, plain-word comments, no advanced Python.
-4. Never edit `database/migrations/V001-V004` or an applied Alembic migration. Database changes = model change + new Alembic migration, read and fixed by hand (CHECK constraints, triggers, filtered indexes, foreign keys).
+4. Never edit `sqlserver/migrations/V001-V004` or an applied Alembic migration. Database changes = model change + new Alembic migration, read and fixed by hand (CHECK constraints, triggers, filtered indexes, foreign keys).
 5. Copy `"implicit_returning": False` for any table with triggers.
 6. Use `session: SessionDep` in endpoints; never `session.commit()` in repositories or services.
 7. Return errors as `AppError(code, message, status)`; never `{"error": ...}` with status 200.
@@ -318,3 +324,4 @@ Give the assistant this file and say: *"Follow PROJECT_STATUS.md."* The assistan
 - 2026-12-02: Repository `darani06/FLOH2O-smart-water` created; first commit `377c2a4` pushed; backend-ci green.
 - 2026-12-03: This status file added. READMEs and guide updated with the `python -m` commands and Windows fixes.
 - 2026-12-03: Tracking decided: tasks live as GitHub Issues on the "FLOH2O board" (created by `.github/setup/create_issues.py`); this file is the memory, updated weekly by the leader only. Issue templates (Task, Problem) and a "Closes #" pull request template added.
+- 2026-12-09: Moved to the team repository `NathaniaSofalas/Agile-Team-Project`: our project added beside the team's earlier files, which were left untouched; our `database/` folder renamed `sqlserver/` (Windows cannot hold the team's `Database` file and a `database` folder side by side); line-ending rules moved into `sqlserver/.gitattributes` and `backend/.gitattributes`, leaving the team's `.gitattributes` as it was; issues and board re-created there.

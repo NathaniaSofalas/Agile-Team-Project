@@ -4,7 +4,7 @@
 
 /backend/                @your-org/backend-team
 /frontend/               @your-org/frontend-team
-/database/               @your-github-username
+/sqlserver/              @your-github-username
 /firmware/               @your-org/firmware-team
 
 # The API contract is the agreement between the groups: both must approve a change

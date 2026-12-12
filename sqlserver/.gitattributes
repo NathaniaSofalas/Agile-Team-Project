@@ -1,7 +1,2 @@
-* text=auto eol=lf
 # SQL scripts are kept byte-for-byte (their SHA-256 is printed on the data dictionary cover)
 *.sql -text
-*.ps1 text eol=crlf
-*.pdf binary
-*.xlsx binary
-*.png binary

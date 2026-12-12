@@ -3,7 +3,7 @@
 Revision ID: 0004_baseline
 Revises: (none, this is the first revision)
 
-Our database was designed first, as four SQL Server scripts in database/migrations/.
+Our database was designed first, as four SQL Server scripts in sqlserver/migrations/.
 They create the database itself, use their own transactions, and hold 80 triggers,
 so they are run in SSMS (or sqlcmd), not by Alembic.
 
@@ -31,7 +31,7 @@ def upgrade():
     inspector = sa.inspect(op.get_bind())
     if not inspector.has_table("test", schema="dbo"):
         raise RuntimeError(
-            "The tables are missing. Run database/migrations/SQLServer_V001.sql to V004.sql in SSMS first, "
+            "The tables are missing. Run sqlserver/migrations/SQLServer_V001.sql to V004.sql in SSMS first, "
             "then run:  python -m alembic stamp 0004_baseline"
         )
 

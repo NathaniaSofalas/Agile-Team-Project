@@ -85,7 +85,7 @@ does not allow `OUTPUT INSERTED` on them. Copy that line when you add a model fo
 > This is Windows 11 Smart App Control (Windows Security > App & browser control).
 
 1. Install Python 3.12+, Git, **ODBC Driver 18 for SQL Server**, SQL Server Developer + SSMS, and VS Code.
-2. Build the database: follow `database/README.md` (V001 to V004, sample data, proof queries).
+2. Build the database: follow `sqlserver/README.md` (V001 to V004, sample data, proof queries).
 3. Create the logins: open `scripts/create_logins.sql` in SSMS, put in **your own** two passwords, run it.
 4. In VS Code open the `backend` folder, then in a PowerShell terminal:
    ```powershell
