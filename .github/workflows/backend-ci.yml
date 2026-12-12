@@ -1,0 +1,24 @@
+# Runs the backend checks on every pull request that changes backend/. Frontend changes do not start it.
+name: backend-ci
+on:
+  pull_request:
+    paths: ["backend/**"]
+  push:
+    branches: [main]
+    paths: ["backend/**"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # pyodbc needs the ODBC library even though the tests never connect to SQL Server
+      - run: sudo apt-get update && sudo apt-get install -y unixodbc
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -q

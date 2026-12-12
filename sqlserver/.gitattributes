@@ -1,0 +1,2 @@
+# SQL scripts are kept byte-for-byte (their SHA-256 is printed on the data dictionary cover)
+*.sql -text

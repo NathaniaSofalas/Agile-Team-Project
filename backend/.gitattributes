@@ -1,0 +1,2 @@
+# PowerShell scripts need Windows line endings
+*.ps1 text eol=crlf
