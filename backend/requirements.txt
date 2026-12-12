@@ -1,0 +1,9 @@
+fastapi>=0.121.1,<1.0    # 0.121.1+ is needed for Depends(..., scope="function")
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+pyodbc>=5.1
+argon2-cffi>=23.1
+PyJWT>=2.8
+SQLAlchemy>=2.0,<3.0
+alembic>=1.13

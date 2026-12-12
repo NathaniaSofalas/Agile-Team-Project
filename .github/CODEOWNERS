@@ -1,0 +1,15 @@
+# Who must approve a pull request that changes each folder.
+# Replace the names below with your real GitHub team names and usernames.
+# Turn it on in GitHub: Settings > Branches > main > "Require review from Code Owners".
+
+/backend/                @your-org/backend-team
+/frontend/               @your-org/frontend-team
+/sqlserver/              @your-github-username
+/firmware/               @your-org/firmware-team
+
+# The API contract is the agreement between the groups: both must approve a change
+/docs/Smart_Water_API_Contract*   @your-org/backend-team @your-org/frontend-team
+
+# Changes to the rules themselves, and the project memory, need the group leader
+/.github/                @your-github-username
+/PROJECT_STATUS.md       @your-github-username

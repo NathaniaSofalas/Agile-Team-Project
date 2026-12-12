@@ -1,0 +1,24 @@
+[project]
+name = "smart-water-backend"
+version = "0.1.0"
+description = "Smart Water Intelligence (FLOH2O) backend API"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's Depends(...) / Query(...) in parameter defaults is the normal pattern, not a bug
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.params.Depends", "fastapi.params.Query"]
+
+[tool.ruff.lint.isort]
+# our migrations folder is also called "alembic"; this tells ruff the import means the installed package
+known-third-party = ["alembic"]
